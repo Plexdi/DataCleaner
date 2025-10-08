@@ -1,0 +1,13 @@
+input: "examples/fifadataset.csv"
+output: "cleaned/clean_dataset.csv"
+
+steps:
+  - name: trim_whitespace
+    columns: ["Name", "Club", "Nationality"]
+
+  - name: handle_missing
+    strategy:
+      Club: "Free Agent"
+      Nationality: "Unknown"
+      Value: "mode"
+      Wage: "mode"
